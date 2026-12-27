@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------------
+ * DUSK GRADIENT & FILM GRAIN (Pure static CSS, no images, no animation)
+ * -----------------------------------------------------------------------------
+ * DUSK:
+ * background: radial-gradient(ellipse 65% 45% at 8% 4%, #9C8CAB 0%, transparent 72%),
+ *             radial-gradient(ellipse 80% 38% at 42% 44%, #4A50C2 0%, transparent 72%),
+ *             radial-gradient(ellipse 50% 40% at 100% 0%, #0C0C12 0%, transparent 80%),
+ *             #14141C;
+ * Text: headings #FFFFFF, body #DAD8EA, labels and links #BFC3FF,
+ *       primary button background #FFFFFF with text #14141C.
+ * -----------------------------------------------------------------------------
+ */
+
+.bg-dusk {
+  background: radial-gradient(ellipse 65% 45% at 8% 4%, #9C8CAB 0%, transparent 72%),
+              radial-gradient(ellipse 80% 38% at 42% 44%, #4A50C2 0%, transparent 72%),
+              radial-gradient(ellipse 50% 40% at 100% 0%, #0C0C12 0%, transparent 80%),
+              #14141C;
+  position: relative;
+}
+
+/* Film grain ::before overlay on each gradient section */
+.bg-dusk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' width='220' height='220'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  background-repeat: repeat;
+}
+
+/* Smooth 120px transition fade at bottom of gradient/textured sections */
+.section-fade-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(to bottom, transparent, #14141C);
+}
+
+/* Dark chrome card & panel surface (no backdrop-filter blur) */
+.card-chrome {
+  background: rgba(10, 10, 14, 0.38);
+  border: 0.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+}
+
+/* Translucent Frosted Cards: Radius 18px, no heavy shadows */
+.card-dusk {
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.5px solid rgba(255, 255, 255, 0.20);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.card-peach-glow {
+  background: rgba(255, 255, 255, 0.30);
+  border: 0.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Buttons: Pill-shaped (980px radius) */
+.btn-pill-primary {
+  border-radius: 980px;
+  background-color: #FFFFFF;
+  color: #14141C;
+  font-weight: 600;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.btn-pill-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Secondary Actions: Plain text links with a '›' arrow */
+.link-secondary {
+  color: #DAD8EA;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.link-secondary:hover {
+  color: #FFFFFF;
+}
+
+/* Typography styles */
+.font-dm {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-grotesk {
+  font-family: 'DM Sans', 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-body {
+  font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Headings weight 600, letter-spacing -0.03em */
+h1, h2, h3, .heading-style {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* Lenis smooth scrolling compatibility */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hanging ID Badge pendulum sway */
+@keyframes badgeSway {
+  0%, 100% {
+    transform: rotate(2.5deg);
+  }
+  50% {
+    transform: rotate(-2.5deg);
+  }
+}
+
+.animate-badge-sway {
+  transform-origin: top center;
+  animation: badgeSway 5s ease-in-out infinite;
+}
+
+.animate-badge-sway.sway-paused {
+  animation-play-state: paused;
+}
+
+/* Elliptical shadow synced to ID badge sway */
+@keyframes badgeShadowSway {
+  0%, 100% {
+    transform: translate3d(-7px, 0, 0) scaleX(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(7px, 0, 0) scaleX(0.96);
+    opacity: 0.72;
+  }
+}
+
+.animate-badge-shadow-sway {
+  animation: badgeShadowSway 5s ease-in-out infinite;
+}
+
+.animate-badge-shadow-sway.sway-paused {
+  animation-play-state: paused;
+}
+
+/* Contact wind turbine blade rotation */
+@keyframes turbineSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-turbine-spin {
+  transform-origin: center;
+  animation-name: turbineSpin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Timeline node active dot style */
+.dot-active {
+  background-color: #BFC3FF !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 12px #BFC3FF, 0 0 0 4px rgba(191, 195, 255, 0.35) !important;
+  transform: scale(1.15) !important;
+}
+
+/* Handwriting font for anonymous Wall of notes */
+.font-caveat {
+  font-family: 'Caveat', cursive;
+}
+
+/* Sticky note drop-in animation for newly arriving notes */
+@keyframes stickyNoteDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.95) rotate(var(--note-tilt, 0deg));
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.01) rotate(var(--note-tilt, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(var(--note-tilt, 0deg));
+  }
+}
+
+.sticky-note-card {
+  transform: rotate(var(--note-tilt, 0deg));
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34), 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.sticky-note-card:hover {
+  transform: translate3d(0, -4px, 0) scale(1.02) rotate(0deg);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.44), 0 4px 10px rgba(0, 0, 0, 0.28);
+  z-index: 2;
+}
+
+.sticky-note-enter {
+  animation: stickyNoteDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Reduced motion: static decorative layers */
+@media (prefers-reduced-motion: reduce) {
+  .animate-badge-sway,
+  .animate-badge-shadow-sway,
+  .animate-turbine-spin,
+  .sticky-note-enter {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .sticky-note-card {
+    transition: none !important;
+    transform: rotate(var(--note-tilt, 0deg)) !important;
+  }
+
+  .sticky-note-card:hover {
+    transform: rotate(var(--note-tilt, 0deg)) !important;
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #14141C;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #BFC3FF;
+}

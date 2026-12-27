@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "Note": {
+      "title": "Note",
+      "description": "An anonymous sticky note pinned to the public Wall of notes.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Plain-text body of the sticky note (2 to 200 characters).",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "color": {
+          "type": "string",
+          "description": "Dark pastel sticky note color.",
+          "enum": ["blue", "yellow", "pink", "lavender", "green"]
+        },
+        "tilt": {
+          "type": "number",
+          "description": "Visual rotation angle in degrees, strictly between -4 and 4."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp (request.time)."
+        }
+      },
+      "required": ["text", "color", "tilt", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "Public anonymous sticky notes wall. Anyone may read or create valid notes; updates and deletes are forbidden."
+    }
+  }
+}

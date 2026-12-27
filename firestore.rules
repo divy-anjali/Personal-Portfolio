@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable validation primitives
+    function isValidId(id) {
+      return id is string
+        && id.size() > 0
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // Strict schema blueprint for anonymous sticky notes
+    function isValidNote(data) {
+      return data.keys().hasAll(['text', 'color', 'tilt', 'createdAt'])
+        && data.keys().hasOnly(['text', 'color', 'tilt', 'createdAt'])
+        && data.text is string
+        && data.text.trim().size() >= 2
+        && data.text.size() <= 200
+        && data.color is string
+        && data.color in ['blue', 'yellow', 'pink', 'lavender', 'green']
+        && (data.tilt is int || data.tilt is float)
+        && data.tilt >= -4
+        && data.tilt <= 4
+        && data.createdAt is timestamp;
+    }
+
+    // Public anonymous "Wall of notes" collection (append-only, no auth required)
+    match /notes/{noteId} {
+      // Anyone can read valid notes (list queries capped at 40 per page)
+      allow get: if isValidId(noteId);
+      allow list: if request.query.limit <= 40;
+
+      // Anyone can create a note with ONLY text, color, tilt, and server createdAt
+      allow create: if isValidId(noteId)
+        && isValidNote(incoming())
+        && incoming().createdAt == request.time;
+
+      // Nobody can edit or delete notes from the website
+      allow update, delete: if false;
+    }
+  }
+}
