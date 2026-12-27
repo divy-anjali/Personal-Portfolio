@@ -277,7 +277,7 @@ export const Hero: React.FC = () => {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative w-full h-[100dvh] min-h-screen overflow-hidden text-[#DAD8EA] select-none"
+      className="hero-section relative w-full h-[100dvh] min-h-screen overflow-hidden text-[#DAD8EA] select-none"
     >
       {/* =========================================================================
           1. FULL-SCREEN VIDEO BACKGROUND (PRISTINE ORIGINAL COLORS, NO FILTERS)
@@ -290,7 +290,7 @@ export const Hero: React.FC = () => {
           muted
           preload="auto"
           onLoadedMetadata={handleLoadedMetadata}
-          className="w-full h-full object-cover object-center pointer-events-none select-none"
+          className="hero-video w-full h-full object-cover object-center pointer-events-none select-none"
           style={{
             opacity: 1,
             filter: 'none',
@@ -377,18 +377,22 @@ export const Hero: React.FC = () => {
           - Bottom hint: 160px, max 25% black fading to transparent
         */}
         <div 
-          className="absolute top-0 inset-x-0 h-[120px] pointer-events-none"
+          className="hero-desktop-top-grad absolute top-0 inset-x-0 h-[120px] pointer-events-none"
           style={{
             background: 'linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 100%)',
           }}
         />
 
         <div 
-          className="absolute bottom-0 inset-x-0 h-[160px] pointer-events-none"
+          className="hero-desktop-bottom-grad absolute bottom-0 inset-x-0 h-[160px] pointer-events-none"
           style={{
             background: 'linear-gradient(to top, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 100%)',
           }}
         />
+
+        {/* Mobile-portrait-only edge gradients (hidden on desktop & landscape) */}
+        <div className="hero-mobile-top-grad" aria-hidden="true" />
+        <div className="hero-mobile-bottom-grad" aria-hidden="true" />
 
         {/* 120px smooth transition fade into About section (#14141C) */}
         <div className="section-fade-bottom" />
@@ -407,7 +411,7 @@ export const Hero: React.FC = () => {
           ========================================================================= */}
       {promptOpacity > 0.01 && (
         <div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2.5 pointer-events-none transition-opacity duration-150"
+          className="hero-scroll-prompt absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2.5 pointer-events-none transition-opacity duration-150"
           style={{ opacity: promptOpacity }}
         >
           <span 
@@ -432,7 +436,7 @@ export const Hero: React.FC = () => {
              - Title: DM Sans weight 500, #BFC3FF, clamp(16px, 1.6vw, 24px)
           ========================================================================= */}
       <div
-        className="absolute z-10 transition-opacity duration-150 pointer-events-none
+        className="hero-name-zone absolute z-10 transition-opacity duration-150 pointer-events-none
           top-20 inset-x-4 text-center
           md:top-1/2 md:inset-x-auto md:right-[5vw] md:text-right md:max-w-[40vw] lg:max-w-[34vw]"
         style={{
@@ -445,21 +449,21 @@ export const Hero: React.FC = () => {
       >
         <div ref={nameParallaxRef} style={{ willChange: 'transform' }}>
           <h1 
-            className="font-dm font-semibold uppercase text-white tracking-[-0.03em] leading-[1.0] text-[clamp(32px,4vw,64px)]"
+            className="hero-name-title font-dm font-semibold uppercase text-white tracking-[-0.03em] leading-[1.0] text-[clamp(32px,4vw,64px)]"
             style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.45)' }}
           >
             Divy Anjali
           </h1>
 
           <div 
-            className="mt-2 sm:mt-2.5 font-dm font-medium text-[#BFC3FF] text-[clamp(16px,1.6vw,24px)] tracking-[0.01em]"
+            className="hero-name-subtitle mt-2 sm:mt-2.5 font-dm font-medium text-[#BFC3FF] text-[clamp(16px,1.6vw,24px)] tracking-[0.01em]"
             style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.45)' }}
           >
             {portfolioData.personal.roleLabel}
           </div>
 
           <div
-            className="mt-[4px] font-dm font-medium text-[#BFC3FF] text-[clamp(13.6px,1.36vw,20.4px)] tracking-[0.01em]"
+            className="hero-name-secondary mt-[4px] font-dm font-medium text-[#BFC3FF] text-[clamp(13.6px,1.36vw,20.4px)] tracking-[0.01em]"
             style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.45)' }}
           >
             Data &amp; AI
@@ -473,7 +477,7 @@ export const Hero: React.FC = () => {
              - DM Sans italic, weight 400, line-height 1.6, text 14-15px
           ========================================================================= */}
       <div
-        className="absolute z-10 transition-opacity duration-150 pointer-events-none
+        className="hero-desc-zone absolute z-10 transition-opacity duration-150 pointer-events-none
           top-[160px] sm:top-[170px] inset-x-6 text-center max-w-[300px] sm:max-w-[320px] mx-auto
           md:top-1/2 md:inset-x-auto md:left-[5vw] md:text-left md:max-w-[320px] md:mx-0"
         style={{
@@ -486,7 +490,7 @@ export const Hero: React.FC = () => {
       >
         <div ref={descParallaxRef} style={{ willChange: 'transform' }}>
           <p 
-            className="font-dm italic font-normal text-[14px] sm:text-[15px] text-[#DAD8EA] leading-[1.6]"
+            className="hero-desc-text font-dm italic font-normal text-[14px] sm:text-[15px] text-[#DAD8EA] leading-[1.6]"
             style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.45)' }}
           >
             {portfolioData.personal.subtext}
@@ -500,7 +504,7 @@ export const Hero: React.FC = () => {
              - Secondary action: plain text link with a "›" arrow
           ========================================================================= */}
       <div
-        className="absolute bottom-[6vh] left-1/2 z-10 transition-opacity duration-150 flex flex-wrap items-center justify-center gap-4 sm:gap-6 whitespace-nowrap pointer-events-none"
+        className="hero-buttons-zone absolute bottom-[6vh] left-1/2 z-10 transition-opacity duration-150 flex flex-wrap items-center justify-center gap-4 sm:gap-6 whitespace-nowrap pointer-events-none"
         style={{
           opacity: buttonsProgress,
           transform: `translateX(-50%) translateY(${(1 - buttonsProgress) * 20}px)`,
@@ -509,7 +513,7 @@ export const Hero: React.FC = () => {
       >
         <button
           onClick={() => handleNavigate('experience')}
-          className="btn-pill-primary px-7 py-3 font-dm text-xs sm:text-[13px] font-semibold tracking-wide shadow-lg shadow-black/35 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="hero-btn-primary btn-pill-primary px-7 py-3 font-dm text-xs sm:text-[13px] font-semibold tracking-wide shadow-lg shadow-black/35 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <span>View experience</span>
           <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -517,7 +521,7 @@ export const Hero: React.FC = () => {
 
         <button
           onClick={() => handleNavigate('contact')}
-          className="link-secondary font-dm text-xs sm:text-[13px] font-medium tracking-wide py-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-white"
+          className="hero-btn-secondary link-secondary font-dm text-xs sm:text-[13px] font-medium tracking-wide py-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-white"
           style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.5)' }}
         >
           <span>Get in touch</span>

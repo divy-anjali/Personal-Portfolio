@@ -2,7 +2,7 @@
  * -----------------------------------------------------------------------------
  * GLASS SLIDE-IN NAVIGATION MENU (LEFT SIDE)
  * -----------------------------------------------------------------------------
- * - Nav links: About, Experience, Skills & Tools, Certifications, Education, Projects, Contact
+ * - Nav links: About, Experience, Skills & Tools, Certifications, Education, Contact
  * - Dusk theme styling (fixed, no theme toggle)
  * -----------------------------------------------------------------------------
  */
@@ -44,7 +44,6 @@ export const FullscreenMenu: React.FC<FullscreenMenuProps> = ({ isOpen, onClose 
     { label: "Skills & Tools", href: "#skills" },
     { label: "Certifications", href: "#certifications" },
     { label: "Education", href: "#education" },
-    { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ];
 

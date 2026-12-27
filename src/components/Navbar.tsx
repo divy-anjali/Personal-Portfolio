@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onOpenMenu}
             aria-label="Open Navigation Menu"
             aria-expanded={isMenuOpen}
-            className="group px-3.5 py-1.5 rounded-full border border-white/20 bg-white/[0.08] hover:bg-white/[0.14] hover:border-[#BFC3FF] backdrop-blur-md transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#BFC3FF]"
+            className="navbar-menu-btn group px-3.5 py-1.5 rounded-full border border-white/20 bg-white/[0.08] hover:bg-white/[0.14] hover:border-[#BFC3FF] backdrop-blur-md transition-all duration-200 flex items-center gap-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#BFC3FF]"
           >
             <div className="flex flex-col justify-center items-center w-3.5 h-2.5 gap-[2.5px] relative">
               <span
@@ -79,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Center: Refined Wordmark */}
-        <div className="flex-1 flex justify-center">
+        <div className="navbar-wordmark-mobile-hide flex-1 flex justify-center">
           <a
             href="#hero"
             onClick={scrollToHero}

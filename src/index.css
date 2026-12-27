@@ -258,6 +258,182 @@ html.lenis, html.lenis body {
   }
 }
 
+/* Hidden on desktop/landscape; shown only inside mobile portrait query below */
+.hero-mobile-top-grad,
+.hero-mobile-bottom-grad {
+  display: none;
+}
+
+/* =============================================================================
+ * MOBILE PORTRAIT ONLY (max-width: 767px AND orientation: portrait)
+ * Desktop (>= 768px) and landscape phones remain completely unchanged.
+ * ============================================================================= */
+@media (max-width: 767px) and (orientation: portrait) {
+  /* Hero section base fill behind scaled video */
+  .hero-section {
+    background-color: #17171A;
+  }
+
+  /* Frame portrait face & hair between ~26% and ~66% of viewport height */
+  .hero-video {
+    object-fit: cover;
+    object-position: 50% 42%;
+    transform: scale(0.82);
+    transform-origin: 50% 42%;
+  }
+
+  /* Swap subtle desktop edge grads for clean mobile top & bottom readability grads */
+  .hero-desktop-top-grad,
+  .hero-desktop-bottom-grad {
+    display: none;
+  }
+
+  .hero-mobile-top-grad {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 22%;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(13, 13, 16, 0.75) 0%, transparent 100%);
+  }
+
+  .hero-mobile-bottom-grad {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 38%;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(13, 13, 16, 0.85) 0%, transparent 100%);
+  }
+
+  /* Hide duplicate top-center wordmark on mobile portrait only; keep MENU button */
+  .navbar-wordmark-mobile-hide {
+    display: none !important;
+  }
+
+  .navbar-menu-btn {
+    min-height: 44px;
+  }
+
+  /* Top zone: name & title centered at ~11% from top, ending before 24% */
+  .hero-name-zone {
+    top: 11% !important;
+    left: 44px !important;
+    right: 44px !important;
+    max-width: none !important;
+    text-align: center !important;
+  }
+
+  .hero-name-title {
+    font-size: clamp(30px, 9vw, 40px) !important;
+    line-height: 1.02 !important;
+  }
+
+  .hero-name-subtitle {
+    margin-top: 4px !important;
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+  }
+
+  .hero-name-secondary {
+    margin-top: 2px !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Bottom zone: description starting around ~70% from top, clear of left dots */
+  .hero-desc-zone {
+    top: 70% !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: min(300px, calc(100vw - 88px)) !important;
+    text-align: center !important;
+  }
+
+  .hero-desc-text {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Bottom buttons: ~5% above bottom edge respecting safe area */
+  .hero-buttons-zone {
+    bottom: calc(5% + env(safe-area-inset-bottom)) !important;
+    width: min(320px, calc(100vw - 32px)) !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 4px 12px !important;
+  }
+
+  .hero-btn-primary {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .hero-btn-secondary {
+    min-height: 44px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Keep initial scroll hint clear of buttons/safe area */
+  .hero-scroll-prompt {
+    bottom: calc(5% + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Navigation dots pill: visible on mobile portrait, fixed left edge, above grads/text */
+  .side-dots-nav {
+    display: flex !important;
+    left: 6px !important;
+    top: 50% !important;
+    width: 30px !important;
+    padding: 8px 0 !important;
+    gap: 0px !important;
+    z-index: 35 !important;
+  }
+
+  .side-dot-btn {
+    min-width: 32px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .side-dot-tooltip {
+    display: none !important;
+  }
+}
+
+/* Very short portrait phones (height < 700px, e.g. 360x640) */
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 699px) {
+  .hero-desc-zone {
+    top: 68% !important;
+    max-width: min(280px, calc(100vw - 88px)) !important;
+  }
+
+  .hero-desc-text {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+}
+
 /* Subtle scrollbar */
 ::-webkit-scrollbar {
   width: 5px;

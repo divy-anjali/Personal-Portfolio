@@ -4,7 +4,7 @@
  * Portfolio for Divy Anjali — Data Analytics Engineer
  * -----------------------------------------------------------------------------
  * Full-Viewport Slide Architecture:
- * - 8 distinct sections
+ * - 7 distinct sections
  * - Grainy gradient backgrounds (DUSK on gradient sections, solid #14141C on Experience)
  * - Single fixed theme per section (no theme toggle)
  * - Floating page dot indicator on the LEFT edge
@@ -24,7 +24,6 @@ import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
 import { Certifications } from './components/Certifications';
 import { Education } from './components/Education';
-import { Projects } from './components/Projects';
 import { Contact } from './components/Contact';
 import { FloatingQuickNote } from './components/FloatingQuickNote';
 import { BackToTopButton } from './components/BackToTopButton';
@@ -36,7 +35,6 @@ const SECTIONS = [
   { id: 'skills', label: 'Skills' },
   { id: 'certifications', label: 'Certifications' },
   { id: 'education', label: 'Education' },
-  { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -106,17 +104,17 @@ export default function App() {
       {/* Floating Page Dot Indicator on the LEFT Edge */}
       <nav
         aria-label="Page Slide Indicator"
-        className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-center gap-2.5 bg-white/[0.08] backdrop-blur-md py-3 px-1.5 rounded-full border border-white/20 shadow-md"
+        className="side-dots-nav fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-center gap-2.5 bg-white/[0.08] backdrop-blur-md py-3 px-1.5 rounded-full border border-white/20 shadow-md"
       >
         {SECTIONS.map((section) => (
           <button
             key={section.id}
             onClick={() => scrollToSection(section.id)}
             aria-label={`Go to ${section.label} page`}
-            className="group relative flex items-center justify-center p-1 focus:outline-none"
+            className="side-dot-btn group relative flex items-center justify-center p-1 focus:outline-none"
           >
             {/* Tooltip Label on hover */}
-            <span className="absolute left-6 px-2 py-0.5 rounded text-[10px] font-dm uppercase tracking-wider text-white bg-[#14141C]/90 border border-white/20 opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">
+            <span className="side-dot-tooltip absolute left-6 px-2 py-0.5 rounded text-[10px] font-dm uppercase tracking-wider text-white bg-[#14141C]/90 border border-white/20 opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">
               {section.label}
             </span>
 
@@ -152,10 +150,7 @@ export default function App() {
         {/* Page 6: Education (DUSK Grainy Gradient) */}
         <Education />
 
-        {/* Page 7: Projects (DUSK Grainy Gradient) */}
-        <Projects />
-
-        {/* Page 8: Contact (DUSK Grainy Gradient) */}
+        {/* Page 7: Contact (DUSK Grainy Gradient) */}
         <Contact />
       </main>
 

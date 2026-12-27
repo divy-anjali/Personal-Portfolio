@@ -2,7 +2,7 @@
  * Portfolio Data for Divy Anjali — Data Analytics Engineer
  * 
  * NOTE FOR BEGINNERS:
- * All the text, work experience, projects, skills, certifications, and education
+ * All the text, work experience, skills, certifications, and education
  * can be edited right here in this single file without touching component code!
  */
 
@@ -29,18 +29,6 @@ export interface CertificationItem {
   id: string;
   issuer: string;
   title: string;
-}
-
-export interface ProjectItem {
-  id: string;
-  title: string;
-  period: string;
-  category: string;
-  description: string;
-  tags: string[];
-  metrics?: string;
-  image: string;
-  highlights?: string[];
 }
 
 export interface SkillGroup {
@@ -78,7 +66,6 @@ export interface PortfolioData {
   skills: SkillGroup[];
   certifications: CertificationItem[];
   education: EducationItem[];
-  projects: ProjectItem[];
   contact: {
     heading: string;
     subline: string;
@@ -253,31 +240,6 @@ export const portfolioData: PortfolioData = {
       period: "Jul 2017 – Sep 2020",
       gpa: "8.98/10 GPA",
       details: "Visakhapatnam, India",
-    },
-  ],
-
-  projects: [
-    {
-      id: "medical-chatbot",
-      title: "Multilingual Medical Chatbot Assistant",
-      period: "Jul 2022 – Sep 2022",
-      category: "Medical Triage",
-      description:
-        "Integrated structured medical knowledge bases covering 5+ common symptoms and conditions, reducing language barriers for non-English speaking users seeking primary medical triage.",
-      tags: ["Medical Knowledge Bases", "Multilingual", "Primary Medical Triage"],
-      metrics: "5+ common symptoms and conditions covered",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
-    },
-    {
-      id: "life-expectancy-eda",
-      title: "Exploratory Data Analysis on Human Life Expectancy",
-      period: "Apr 2022 – Jul 2022",
-      category: "Exploratory Data Analysis",
-      description:
-        "Conducted multivariate regression and correlation analysis to identify key socioeconomic determinants of longevity, identifying top 10 driving factors (e.g., GDP per capita, healthcare expenditure, immunization rates) contributing to a 70% variance in global life expectancy.",
-      tags: ["Multivariate Regression", "Correlation Analysis", "Socioeconomic Factors"],
-      metrics: "Top 10 driving factors contributing to a 70% variance in global life expectancy",
-      image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80",
     },
   ],
 
